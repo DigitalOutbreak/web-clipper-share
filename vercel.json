@@ -1,0 +1,16 @@
+{
+	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"rewrites": [
+		{ "source": "/c/:slug", "destination": "/api/serve?slug=:slug" }
+	],
+	"headers": [
+		{
+			"source": "/api/clip",
+			"headers": [
+				{ "key": "Access-Control-Allow-Origin", "value": "*" },
+				{ "key": "Access-Control-Allow-Methods", "value": "POST, OPTIONS" },
+				{ "key": "Access-Control-Allow-Headers", "value": "authorization, content-type" }
+			]
+		}
+	]
+}

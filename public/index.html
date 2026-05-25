@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Clipper Share</title>
+<meta name="description" content="A small personal service for sharing web clips as Markdown or AI-generated visual HTML pages.">
+<meta property="og:title" content="Web Clipper Share">
+<meta property="og:description" content="A small personal service for sharing web clips as Markdown or AI-generated visual HTML pages.">
+<meta property="og:type" content="website">
+<style>
+	:root {
+		--bg: #fdfdfb;
+		--fg: #1a1a1a;
+		--muted: #6b6b6b;
+		--accent: #3086e8;
+		--rule: #e6e3dc;
+		--code-bg: #f4f1ea;
+	}
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--bg: #1e1e1e;
+			--fg: #e4e4e7;
+			--muted: #a1a1aa;
+			--accent: #3086e8;
+			--rule: #2e2e2e;
+			--code-bg: #212121;
+		}
+	}
+	* { box-sizing: border-box; }
+	html { -webkit-font-smoothing: antialiased; }
+	body {
+		margin: 0;
+		min-height: 100vh;
+		background: var(--bg);
+		color: var(--fg);
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+		font-size: 18px;
+		line-height: 1.7;
+		display: grid;
+		place-items: center;
+		padding: 2rem 1.5rem;
+	}
+	main {
+		max-width: 560px;
+		width: 100%;
+	}
+	.eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5em;
+		font-size: 0.8rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted);
+		margin-bottom: 1.5rem;
+	}
+	.eyebrow::before {
+		content: '';
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--accent);
+	}
+	h1 {
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: 2.6rem;
+		font-weight: 600;
+		line-height: 1.15;
+		letter-spacing: -0.01em;
+		margin: 0 0 1rem;
+	}
+	p { margin: 0 0 1.2em; color: var(--fg); }
+	p.lede { font-size: 1.1rem; color: var(--muted); }
+	.modes {
+		list-style: none;
+		padding: 0;
+		margin: 2rem 0;
+		display: grid;
+		gap: 0.9rem;
+	}
+	.modes li {
+		padding: 1rem 1.2rem;
+		border: 1px solid var(--rule);
+		border-radius: 8px;
+		display: grid;
+		gap: 0.2em;
+	}
+	.modes strong {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.95rem;
+		color: var(--accent);
+	}
+	.modes span {
+		color: var(--muted);
+		font-size: 0.95rem;
+		line-height: 1.5;
+	}
+	footer {
+		margin-top: 3rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--rule);
+		color: var(--muted);
+		font-size: 0.85rem;
+	}
+	a {
+		color: var(--accent);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+	}
+	a:hover { text-decoration-thickness: 2px; }
+</style>
+</head>
+<body>
+<main>
+	<span class="eyebrow">Personal service</span>
+	<h1>Web Clipper Share</h1>
+	<p class="lede">A small backend for turning web clips into shareable links — either as plain Markdown, an AI summary, or a fully visualized HTML page.</p>
+
+	<ul class="modes">
+		<li><strong>markdown</strong><span>Raw markdown rendered through a clean reader shell. No AI.</span></li>
+		<li><strong>markdown-summary</strong><span>AI-summarized markdown (TL;DR + key points) in the same reader shell.</span></li>
+		<li><strong>html</strong><span>AI-generated visual HTML page with built-in TL;DR.</span></li>
+	</ul>
+
+	<p>Links shared from this service look like <code>/c/&lt;slug&gt;</code>. If you've landed here without one, you're on the homepage of someone else's clip drawer — there's nothing more to see.</p>
+
+	<footer>
+		Built on top of <a href="https://github.com/DigitalOutbreak/local-web-clipper">Local Web Clipper</a> · Backed by Vercel Blob &amp; AI Gateway
+	</footer>
+</main>
+</body>
+</html>
